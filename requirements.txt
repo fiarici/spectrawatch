@@ -4,3 +4,4 @@ matplotlib
 pytest
 torch
 kaggle
+six
