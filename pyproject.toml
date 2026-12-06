@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spectrawatch"
+version = "0.1.0"
+description = "RF-based drone & RC transmitter recognition with a real-time C++ pipeline"
+requires-python = ">=3.11"
+
+[tool.setuptools]
+packages = ["spectrawatch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
