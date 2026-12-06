@@ -58,14 +58,32 @@ Görsel: `reports/figures/spectrogram_grid.png` (Hann penceresi, n_fft = hop = 1
    bir denge gerekiyor.
 3. **İki gürültü türü gözle ayırt edilebiliyor.** Laboratuvar gürültülü örneklerde
    0 MHz'de yatay bir çizgi var (DC/LO sızıntısı olabilir).
-4. **Turnigy'de tüm frekanslarda koyu dikey şeritler** var (kayıt kesintisi olabilir).
-   Sadece bu sınıfta varsa kısayol öğrenmesi riski oluşturur. Kontrol edilecek.
+4. **Ölü çerçeveler:** Bazı örneklerde tüm frekanslarda gücün neredeyse sıfıra düştüğü
+   kısa zaman dilimleri var (koyu dikey şeritler). İlk ızgarada Turnigy'de görüldü,
+   ama aşağıdaki analize göre bu sınıfa özgü değil.
 5. Bazı vericiler -10 dB'de hâlâ seçilebiliyor, bazıları neredeyse görünmüyor.
+
+## Alt küme analizi (980 örnek, `scripts/inspect_subset.py`)
+Görsel: `reports/figures/model_input_grid.png` (dsp.spectrogram() çıktısı, modelin göreceği girdi)
+
+**Ölü çerçeve** = toplam gücü, örneğin ortanca çerçeve gücünün 30 dB altına düşen
+zaman dilimi (2048 çerçeveden). En az bir ölü çerçevesi olan örneklerin oranı:
+
+| DJI | FutabaT14 | FutabaT7 | Graupner | Noise | Taranis | Turnigy |
+|---|---|---|---|---|---|---|
+| %7,1 | %5,0 | %9,3 | %7,1 | %2,1 | %6,4 | %5,7 |
+
+- **Turnigy hipotezi çürüdü:** Ölü çerçeveler tüm verici sınıflarında benzer oranda var.
+  Vericileri birbirinden ayırmak için kısayol olamaz.
+- **Zayıf bir ipucu kalıyor:** Noise sınıfında oran daha düşük. Model ölü çerçeveyi
+  "verici var" ipucu olarak kullanabilir. Hata analizinde kontrol edilecek.
+- **Kümelenme yok:** Ölü çerçeveli örnekler ardışık numaralarda kümelenmiyor
+  (±5 komşuluk oranı rastgele dağılımdan ayırt edilemiyor, permütasyon testi p ≈ 0,44).
+  Bu, komşu örnekler arası sızıntı hipotezini ne destekliyor ne çürütüyor.
 
 ## Açık sorular
 - Ardışık örnek numaraları kayıtta zamanca komşu mu? Komşuysa rastgele bölme
   sızıntı yaratır. Rastgele bölme ile blok bölme karşılaştırılarak test edilecek.
-- Koyu şeritler başka sınıflarda da var mı?
 - Gürültü türü (laboratuvar / Gauss) örnek bazında öğrenilebilir mi? Dosyada bu bilgi yok.
 
 ## Projedeki kararlar
