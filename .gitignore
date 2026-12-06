@@ -6,3 +6,4 @@ data/
 *.pt
 *.npy
 kaggle.json
+*.egg-info/
