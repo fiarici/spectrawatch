@@ -1,0 +1,10 @@
+{
+  "fs_hz": 14000000,
+  "n_fft": 1024,
+  "hop": 512,
+  "window": "hann_periodic",
+  "pool_freq": 4,
+  "pool_time": 8,
+  "eps": 1e-12,
+  "norm_scale_db": 10.0
+}
