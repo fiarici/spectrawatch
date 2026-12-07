@@ -7,3 +7,4 @@ kaggle
 six
 scikit-learn
 xgboost
+pandas

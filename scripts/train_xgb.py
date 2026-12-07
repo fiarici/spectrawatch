@@ -2,8 +2,9 @@
 
 2 yöntem x 7 kat = 14 model. Her katta: train'de eğit, val ile erken durdur, test'te ölç.
 Çıktılar:
-  experiments/results.csv            yöntem başına bir satır (ortalama ± std)
-  experiments/runs/<exp_id>_folds.csv  her katın ayrıntısı
+  experiments/results.csv                  yöntem başına bir satır (ortalama ± std)
+  experiments/runs/<exp_id>_folds.csv        her katın ayrıntısı
+  experiments/runs/<exp_id>_predictions.csv  her katta her test örneğinin tahmini
 """
 import csv
 import json
@@ -55,7 +56,7 @@ def run_fold(X, y, roles, seed):
     model.fit(X[tr], y[tr], eval_set=[(X[va], y[va])], verbose=False)
     pred = model.predict(X[te])
     return (accuracy_score(y[te], pred), f1_score(y[te], pred, average="macro"),
-            model.best_iteration)
+            model.best_iteration, np.flatnonzero(te), pred)
 
 
 def main():
@@ -71,11 +72,19 @@ def main():
     for scheme in ("random", "block"):
         exp_id = f"E{exp_no:03d}"
         exp_no += 1
-        folds = []
+        folds, predictions = [], []
         for k in range(n_folds):
             roles = np.array([r[f"{scheme}_{k}"] for r in rows])
-            acc, f1, best_it = run_fold(X, y, roles, seed=k)
+            acc, f1, best_it, test_idx, pred = run_fold(X, y, roles, seed=k)
             folds.append({"fold": k, "accuracy": acc, "macro_f1": f1, "best_iteration": best_it})
+            for i, p in zip(test_idx, pred):
+                r = rows[i]
+                predictions.append({"fold": k, "sample": r["sample"], "target": r["target"],
+                                    "snr": r["snr"], "block": r["block"], "pred": int(p)})
+        with (RUNS / f"{exp_id}_predictions.csv").open("w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=predictions[0].keys())
+            w.writeheader()
+            w.writerows(predictions)
         with (RUNS / f"{exp_id}_folds.csv").open("w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=folds[0].keys())
             w.writeheader()
