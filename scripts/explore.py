@@ -15,7 +15,7 @@ SNRS = [30, 10, -10]
 
 
 def class_names():
-    with (RAW / "class_stats.csv").open() as f:
+    with (RAW / "class_stats.csv").open(encoding="utf-8") as f:
         return {int(r["class_int"]): r["class"] for r in csv.DictReader(f)}
 
 

@@ -13,7 +13,7 @@ SNRS = [30, 10, -10]
 def select_files():
     """Her (sınıf, SNR) çifti için numarası en küçük örneği seçer."""
     chosen = {}  # (target, snr) -> (sample, name)
-    with LIST.open() as f:
+    with LIST.open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
             key = (int(r["target"]), int(r["snr"]))
             if key[1] not in SNRS:

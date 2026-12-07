@@ -27,7 +27,7 @@ WORKERS = 4         # aynı anda kaç dosya indirilecek
 def select_subset():
     """Her sınıftan N_BLOCKS x BLOCK_LEN örnek seçer."""
     by_target = defaultdict(dict)          # target -> {sample: satır}
-    with LIST.open() as f:
+    with LIST.open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
             by_target[int(r["target"])][int(r["sample"])] = r
 
@@ -66,7 +66,7 @@ def download(name):
 def main():
     subset = select_subset()
     MANIFEST.parent.mkdir(exist_ok=True)
-    with MANIFEST.open("w", newline="") as f:
+    with MANIFEST.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=["name", "sample", "target", "snr", "block"])
         writer.writeheader()
         writer.writerows(subset)

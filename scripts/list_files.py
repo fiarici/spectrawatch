@@ -42,7 +42,7 @@ def main():
     stats = defaultdict(list)      # sınıf -> örnek numaraları
     others = []                    # .pt olmayan dosyalar (csv'ler)
 
-    with OUT.open("w", newline="") as f:
+    with OUT.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["name", "size", "sample", "target", "snr"])
         for r in rows:

@@ -24,7 +24,7 @@ CACHE = Path("data/cache")
 
 def main():
     cfg = load_config()
-    with SPLITS.open() as f:
+    with SPLITS.open(encoding="utf-8") as f:
         names = [r["name"] for r in csv.DictReader(f)]
 
     CACHE.mkdir(parents=True, exist_ok=True)

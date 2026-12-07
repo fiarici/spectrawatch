@@ -26,7 +26,7 @@ SNR_BINS = {"yüksek (≥20 dB)": (20, 30), "orta (0..10 dB)": (0, 10), "düşü
 
 def available_rows():
     """Manifest'teki satırlardan diskte gerçekten inmiş olanları döndürür."""
-    with MANIFEST.open() as f:
+    with MANIFEST.open(encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if (RAW / r["name"]).exists()]
     for r in rows:
         r["target"], r["snr"], r["sample"] = int(r["target"]), int(r["snr"]), int(r["sample"])
@@ -75,7 +75,7 @@ def plot_grid(rows, cfg):
 def dead_frame_table(rows, cfg):
     counts = defaultdict(list)                     # sınıf -> her örneğin ölü çerçeve sayısı
     DEAD_CSV.parent.mkdir(exist_ok=True)
-    with DEAD_CSV.open("w", newline="") as f:
+    with DEAD_CSV.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["sample", "target", "snr", "dead_frames"])
         for i, r in enumerate(rows, 1):

@@ -30,7 +30,7 @@ XGB_PARAMS = dict(n_estimators=500, max_depth=4, learning_rate=0.05, subsample=0
 
 
 def load_data():
-    with SPLITS.open() as f:
+    with SPLITS.open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     meta = json.loads((CACHE / "spectrograms.json").read_text(encoding="utf-8"))
     if meta["config"] != asdict(load_config()):
@@ -45,7 +45,7 @@ def load_data():
 def next_exp_number():
     if not RESULTS.exists():
         return 1
-    with RESULTS.open() as f:
+    with RESULTS.open(encoding="utf-8") as f:
         ids = [int(r["exp_id"][1:]) for r in csv.DictReader(f)]
     return max(ids, default=0) + 1
 
@@ -81,11 +81,11 @@ def main():
                 r = rows[i]
                 predictions.append({"fold": k, "sample": r["sample"], "target": r["target"],
                                     "snr": r["snr"], "block": r["block"], "pred": int(p)})
-        with (RUNS / f"{exp_id}_predictions.csv").open("w", newline="") as f:
+        with (RUNS / f"{exp_id}_predictions.csv").open("w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=predictions[0].keys())
             w.writeheader()
             w.writerows(predictions)
-        with (RUNS / f"{exp_id}_folds.csv").open("w", newline="") as f:
+        with (RUNS / f"{exp_id}_folds.csv").open("w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=folds[0].keys())
             w.writeheader()
             w.writerows(folds)
@@ -102,7 +102,7 @@ def main():
         })
 
     new_file = not RESULTS.exists()
-    with RESULTS.open("a", newline="") as f:
+    with RESULTS.open("a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=RESULT_FIELDS)
         if new_file:
             w.writeheader()

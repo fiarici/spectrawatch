@@ -18,7 +18,7 @@ OUT = Path("data/splits.csv")
 
 
 def main():
-    with MANIFEST.open() as f:
+    with MANIFEST.open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     targets = np.array([int(r["target"]) for r in rows])
     samples = np.array([int(r["sample"]) for r in rows])
@@ -33,7 +33,7 @@ def main():
         for scheme in ("random", "block"):
             exposure[scheme].append(neighbor_exposure(targets, samples, columns[f"{scheme}_{k}"]))
 
-    with OUT.open("w", newline="") as f:
+    with OUT.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["name", "sample", "target", "snr", "block", *columns])
         for i, r in enumerate(rows):

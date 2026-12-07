@@ -1,3 +1,3 @@
 exp_id,date,dataset,model,split,n_folds,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,notes
-E001,2026-12-07,noisy_drone_rf_v2/subset980,features+xgb,random,7,0.7010,0.0318,0.7027,0.0306,"34 el yapımı öznitelik, 7 sınıf (Noise dahil)"
-E002,2026-12-07,noisy_drone_rf_v2/subset980,features+xgb,block,7,0.6255,0.1011,0.6195,0.1044,"34 el yapımı öznitelik, 7 sınıf (Noise dahil)"
+E001,2026-12-07,noisy_drone_rf_v2/subset980,features+xgb,random,7,0.7010,0.0318,0.7027,0.0306,"34 el yapÄ±mÄ± Ã¶znitelik, 7 sÄ±nÄ±f (Noise dahil)"
+E002,2026-12-07,noisy_drone_rf_v2/subset980,features+xgb,block,7,0.6255,0.1011,0.6195,0.1044,"34 el yapÄ±mÄ± Ã¶znitelik, 7 sÄ±nÄ±f (Noise dahil)"
